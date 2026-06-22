@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-demo-seed-data" author="otoil-reporting" context="demo">
+        <validCheckSum>ANY</validCheckSum>
+        <insert tableName="production_record">
+            <column name="well_code" value="W-101"/>
+            <column name="field_name" value="Synthetic field North-1"/>
+            <column name="measurement_date" valueDate="2026-06-14"/>
+            <column name="oil_volume_tons" valueNumeric="142.500"/>
+            <column name="water_cut_percent" valueNumeric="18.30"/>
+            <column name="created_at" valueDate="2026-06-14T08:00:00"/>
+        </insert>
+        <insert tableName="production_record">
+            <column name="well_code" value="W-102"/>
+            <column name="field_name" value="Synthetic field North-1"/>
+            <column name="measurement_date" valueDate="2026-06-14"/>
+            <column name="oil_volume_tons" valueNumeric="98.200"/>
+            <column name="water_cut_percent" valueNumeric="22.10"/>
+            <column name="created_at" valueDate="2026-06-14T08:00:00"/>
+        </insert>
+        <insert tableName="production_record">
+            <column name="well_code" value="W-205"/>
+            <column name="field_name" value="Synthetic field East-3"/>
+            <column name="measurement_date" valueDate="2026-06-14"/>
+            <column name="oil_volume_tons" valueNumeric="210.750"/>
+            <column name="water_cut_percent" valueNumeric="15.00"/>
+            <column name="created_at" valueDate="2026-06-14T08:00:00"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

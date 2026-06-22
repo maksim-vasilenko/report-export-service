@@ -1,0 +1,23 @@
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/report_export
+    username: report_export
+    password: report_export
+  liquibase:
+    contexts: demo
+
+app:
+  aws:
+    region: eu-central-1
+    access-key: test
+    secret-key: test
+    s3:
+      bucket-name: otoil-regulatory-reports-local
+      endpoint-override: http://localhost:4566
+  regulatory-portal:
+    base-url: http://localhost:9999
+
+logging:
+  level:
+    com.otoil.reporting.export: DEBUG

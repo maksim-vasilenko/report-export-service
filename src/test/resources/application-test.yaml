@@ -1,0 +1,33 @@
+spring:
+  liquibase:
+    enabled: true
+    contexts: demo
+
+app:
+  aws:
+    region: eu-central-1
+    access-key: test
+    secret-key: test
+    s3:
+      bucket-name: test-bucket
+  regulatory-portal:
+    base-url: http://localhost:9999
+
+resilience4j:
+  retry:
+    instances:
+      regulatoryPortal:
+        max-attempts: 3
+        wait-duration: 50ms
+  circuitbreaker:
+    instances:
+      regulatoryPortal:
+        sliding-window-size: 10
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 2s
+
+logging:
+  level:
+    com.otoil.reporting.export: DEBUG
+    org.testcontainers: INFO
